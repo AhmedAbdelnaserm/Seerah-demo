@@ -3,7 +3,7 @@ import { esc, gradeBadge, bmBtn, bindBookmarks, back } from '../components/util.
 import { playerHtml, mountPlayer } from '../components/AudioPlayer.js';
 import { icon } from '../components/icons.js';
 
-const TYPES = [['companion', 'الصحابة'], ['caliph', 'الخلفاء الراشدون'], ['ghazwa', 'الغزوات'], ['saraya', 'السرايا']];
+const TYPES = [['prophet', 'النبي ﷺ'], ['companion', 'الصحابة'], ['caliph', 'الخلفاء الراشدون'], ['ghazwa', 'الغزوات'], ['saraya', 'السرايا']];
 const REL = (id) => (/^(gz|sr)-/.test(id) ? `#/tale/${id}` : `#/tale/c-${id}`);
 const readMin = (w) => Math.max(1, Math.round(w / 160));
 const srcLine = (s) => `<div class="src">${t('source')}: ${esc(s.work)} · ${esc(s.locator)}</div>`;

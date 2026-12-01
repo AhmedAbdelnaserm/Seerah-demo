@@ -25,9 +25,9 @@ export async function ghazawatView(di, [id]) {
 }
 
 export async function sarayaView(di) {
-  const l = await di.getSaraya.execute();
-  return { html: `<h2>${t('saraya')} (${l.length})</h2><p class="s">لا تتوفر لدينا في المصدر تفاصيل لكل سرية: التفاصيل مذكورة فقط لأول أربع سرايا.</p>
-    ${l.map((s) => `<div class="card item"><b>${s.order}. ${esc(s.name)}</b>${s.yearText ? `<span class="tag">${esc(s.yearText)}</span>` : ''}${s.leader ? `<div class="s">القائد: ${esc(s.leader)}</div>` : ''}</div>`).join('')}
+  const l = await di.getSaraya.execute(); const st = await di.getStories.execute();
+  return { html: `<h2>${t('saraya')} (${l.length})</h2><p class="s">لكل سرية قصة كاملة من ابن سعد وابن كثير. اضغط للقراءة والاستماع، وفي آخر كل قصة النواقص المعلنة.</p>
+    ${l.map((s) => { const x = st.find((y) => y.id === s.id); return `<a class="card item" href="#/tale/${s.id}"><b>${s.order}. ${esc(x?.name ?? s.name)}</b>${x?.meta?.['التَّارِيخُ'] ? `<span class="tag">${esc(x.meta['التَّارِيخُ'])}</span>` : ''}${x?.meta?.['القَائِدُ'] ? `<div class="s">القائد: ${esc(x.meta['القَائِدُ'])}</div>` : ''}</a>`; }).join('')}
     <p class="note">${gradeBadge(l[0].grade)} ${sourceLine(l[0].source)}</p>` };
 }
 
@@ -60,7 +60,27 @@ export async function companionsView(di, [id], { tenOnly = false } = {}) {
     <div class="s">${esc(c.primaryStand.title)}</div><div>${gradeBadge(c.primaryStand.grade)}</div></a>`).join('')}<p class="s">${t('gradeNote')}</p>` };
 }
 
+const NUMW = { 'اثنتين': 2, 'ثلاث': 3, 'أربع': 4, 'خمس': 5, 'ست': 6, 'سبع': 7, 'ثمان': 8, 'تسع': 9, 'عشر': 10 };
+const strip = (x) => String(x ?? '').replace(/[\u064B-\u0652\u0670]/g, '');
+const yearOf = (st, g) => { if (g?.yearHijri != null) return g.yearHijri; const m = strip(st?.meta?.['التَّارِيخُ']).match(/سنة\s+([^\s]+)/); return m ? NUMW[m[1]] ?? null : null; };
+const gregOf = (h) => Math.round(621.57 + h * 0.97023);
+
 export async function timelineView(di) {
-  const tl = await di.getTimeline.execute();
-  return { html: `<h2>${t('timeline')}</h2><p class="s">السنوات الهجرية من جدول الغزوات (مصدر ثانوي، غير مراجع).</p><ol class="tl">${tl.map((y) => `<li><b class="yr">${y.year} هـ</b><div>${y.items.map((i) => `<a href="#/ghazawat/${i.id}">${esc(i.title)}</a>`).join('')}</div></li>`).join('')}</ol>` };
+  const [stories, gz] = await Promise.all([di.getStories.execute(), di.getGhazawat.execute()]);
+  const items = stories.filter((x) => x.type === 'ghazwa' || x.type === 'saraya').map((st) => {
+    const g = st.type === 'ghazwa' ? gz.find((x) => x.id === st.id) : null; const m = st.meta ?? {};
+    return { st, kind: st.type, year: yearOf(st, g), order: g?.order ?? Number(st.id.slice(3)), date: m['التَّارِيخُ'], place: m['المَكَانُ'], lead: m['القَائِدُ'], res: m['النَّتِيجَةُ'] };
+  }).sort((a, b) => (a.year ?? 99) - (b.year ?? 99) || (a.kind === b.kind ? a.order - b.order : a.kind === 'ghazwa' ? -1 : 1));
+  const years = [...new Set(items.map((i) => i.year))];
+  const card = (i) => `<a class="ev ${i.kind}" href="#/tale/${i.st.id}" data-k="${i.kind}"><div class="evh"><span class="tag">${i.kind === 'ghazwa' ? 'غَزْوَةٌ' : 'سَرِيَّةٌ'}</span><b>${esc(i.st.name)}</b></div>
+    <div class="evd">${i.date ? `<span>${icon('clock', { size: 14 })} ${esc(i.date)}</span>` : ''}${i.year != null ? `<span class="gr">≈ ${gregOf(i.year)} م (تقريبي)</span>` : ''}</div>
+    <p class="evs">${esc(i.st.summary)}</p>
+    <dl class="evm">${i.place ? `<dt>المكان</dt><dd>${esc(i.place)}</dd>` : ''}${i.lead ? `<dt>القائد</dt><dd>${esc(i.lead)}</dd>` : ''}${i.res ? `<dt>النتيجة</dt><dd>${esc(i.res)}</dd>` : ''}</dl><span class="evgo">اقرأ القصة كاملة ${icon('chevL', { size: 14 })}</span></a>`;
+  return { html: `<div class="chead"><span class="eyebrow">الخط الزمني</span><h2>${t('timeline')}</h2><p class="s">${items.length} حدثًا من الغزوات والسرايا مرتبة بالسنة الهجرية. التاريخ الميلادي تقريبي من السنة فقط. التواريخ من المصادر المذكورة في كل قصة وبعضها محل خلاف فيراجعها الشيخ.</p>
+    <div class="chips" id="tlf"><button class="chip on" data-k="">الكل</button><button class="chip" data-k="ghazwa">الغزوات</button><button class="chip" data-k="saraya">السرايا</button></div></div>
+    ${years.map((y) => `<section class="tly" data-y="${y ?? ''}"><div class="era"><h2>${y != null ? `${y} هـ` : 'سنة غير محددة في المصدر'}</h2></div>${items.filter((i) => i.year === y).map(card).join('')}</section>`).join('')}`,
+    mount: (r) => r.querySelectorAll('#tlf .chip').forEach((c) => c.addEventListener('click', () => {
+      r.querySelectorAll('#tlf .chip').forEach((x) => x.classList.toggle('on', x === c)); const k = c.dataset.k;
+      r.querySelectorAll('.ev').forEach((e) => { e.hidden = !!k && e.dataset.k !== k; });
+      r.querySelectorAll('.tly').forEach((sec) => { sec.hidden = ![...sec.querySelectorAll('.ev')].some((e) => !e.hidden); }); })) };
 }
