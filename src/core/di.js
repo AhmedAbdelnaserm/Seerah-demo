@@ -10,7 +10,7 @@ export function buildContainer({ base = './', storage } = {}) {
   const user = new UserDataRepositoryImpl(new LocalStorageDataSource(storage));
   return {
     getGhazawat: new UC.GetGhazawat(content), getSaraya: new UC.GetSaraya(content), getCaliphs: new UC.GetCaliphs(content),
-    getCompanions: new UC.GetCompanions(content), getCompanion: new UC.GetCompanion(content), getSeerahChapters: new UC.GetSeerahChapters(content),
+    getCompanions: new UC.GetCompanions(content), getCompanion: new UC.GetCompanion(content), getSeerahChapters: new UC.GetSeerahChapters(content), getNarrative: new UC.GetNarrative(content), getVideos: new UC.GetVideos(content),
     getSources: new UC.GetSources(content), getHijraRoute: new UC.GetHijraRoute(content), getAudioTrack: new UC.GetAudioTrack(content),
     getTimeline: new UC.GetTimeline(content), getTodayMoment: new UC.GetTodayMoment(content), searchContent: new UC.SearchContent(content),
     generateQuiz: new UC.GenerateQuiz(content),

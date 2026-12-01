@@ -1,0 +1,86 @@
+[
+ {
+  "id": "v-hijra",
+  "title": "الهجرة إلى المدينة",
+  "chapterId": "n-16",
+  "era": "mecca",
+  "durSec": 211,
+  "order": 3,
+  "src": "assets/video/v-hijra.mp4",
+  "poster": "assets/video/v-hijra.jpg",
+  "voice": "ar-SA-HamedNeural",
+  "grade": {
+   "level": "unverified",
+   "label": "غير مُراجَع",
+   "basis": "النص ملخّص من مصدر ثانوي (ويكيبيديا العربية)، ويحتاج مراجعة الشيخ قبل النشر."
+  },
+  "note": "خريطة تخطيطية للمسار (مكة ← المدينة)، والنص منقول من فصل «الهجرة إلى المدينة». لا يوجد أي تجسيد للنبي ﷺ أو الصحابة.",
+  "source": {
+   "title": "ويكيبيديا العربية: مقال «محمد» (مصدر ثانوي)",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF"
+  }
+ },
+ {
+  "id": "v-wahy",
+  "title": "نزول الوحي",
+  "chapterId": "n-08",
+  "era": "mecca",
+  "durSec": 96,
+  "order": 1,
+  "src": "assets/video/v-wahy.mp4",
+  "poster": "assets/video/v-wahy.jpg",
+  "voice": "ar-SA-HamedNeural",
+  "grade": {
+   "level": "unverified",
+   "label": "غير مُراجَع",
+   "basis": "النص ملخّص من مصدر ثانوي (ويكيبيديا العربية)، ويحتاج مراجعة الشيخ قبل النشر."
+  },
+  "note": "مشهد خطّي بخط الرقعة، والنص منقول من فصل «نزول الوحي». بلا صور أو رسوم للأشخاص.",
+  "source": {
+   "title": "ويكيبيديا العربية: مقال «محمد» (مصدر ثانوي)",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF"
+  }
+ },
+ {
+  "id": "v-badr",
+  "title": "غزوة بدر الكبرى",
+  "chapterId": "n-19",
+  "era": "medina",
+  "durSec": 82,
+  "order": 2,
+  "src": "assets/video/v-badr.mp4",
+  "poster": "assets/video/v-badr.jpg",
+  "voice": "ar-SA-HamedNeural",
+  "grade": {
+   "level": "unverified",
+   "label": "غير مُراجَع",
+   "basis": "النص ملخّص من مصدر ثانوي (ويكيبيديا العربية)، ويحتاج مراجعة الشيخ قبل النشر."
+  },
+  "note": "خريطة تخطيطية (مكة ← بدر)، والنص منقول من فصل «غزوة بدر الكبرى».",
+  "source": {
+   "title": "ويكيبيديا العربية: مقال «محمد» (مصدر ثانوي)",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF"
+  }
+ },
+ {
+  "id": "v-fath",
+  "title": "فتح مكة",
+  "chapterId": "n-24",
+  "era": "medina",
+  "durSec": 97,
+  "order": 4,
+  "src": "assets/video/v-fath.mp4",
+  "poster": "assets/video/v-fath.jpg",
+  "voice": "ar-SA-HamedNeural",
+  "grade": {
+   "level": "unverified",
+   "label": "غير مُراجَع",
+   "basis": "النص ملخّص من مصدر ثانوي (ويكيبيديا العربية)، ويحتاج مراجعة الشيخ قبل النشر."
+  },
+  "note": "خريطة تخطيطية (المدينة ← مكة)، والنص منقول من فصل «فتح مكة».",
+  "source": {
+   "title": "ويكيبيديا العربية: مقال «محمد» (مصدر ثانوي)",
+   "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF"
+  }
+ }
+]

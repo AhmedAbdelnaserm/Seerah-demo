@@ -1,5 +1,5 @@
 import { ContentRepository } from '../../domain/repositories/index.js';
-import { Ghazwa, Saraya, Caliph, Companion, Stand, Source, Grade, SeerahChapter, SeerahEvent, AudioTrack, RoutePoint } from '../../domain/entities/index.js';
+import { Ghazwa, Saraya, Caliph, Companion, Stand, Source, Grade, NarrativeChapter, SeerahChapter, SeerahEvent, AudioTrack, RoutePoint } from '../../domain/entities/index.js';
 
 const src = (s) => (s ? new Source(s) : null);
 const grade = (g) => (g ? new Grade(g) : null);
@@ -17,6 +17,8 @@ export class ContentRepositoryImpl extends ContentRepository {
     return (await this.ds.json('data/seerah_events.json')).map((ch) => new SeerahChapter({ ...ch,
       events: ch.events.map((e) => new SeerahEvent({ ...e, source: src(e.source), grade: grade(e.grade) })) }));
   }
+  async getNarrative() { return (await this.ds.json('data/narrative.json')).map((c) => new NarrativeChapter({ ...c, source: src(c.source), grade: grade(c.grade) })); }
+  async getVideos() { try { return (await this.ds.json('data/videos.json')).map((v) => ({ ...v, source: src(v.source), grade: grade(v.grade) })); } catch { return []; } }
   getSources() { return this.ds.json('data/sources.json'); }
   async getHijraRoute() { return (await this.ds.json('data/hijra_route.json')).map((p) => new RoutePoint(p)); }
   async getAudioTrack(id) {

@@ -6,6 +6,8 @@ export class ContentRepository {
   async getCaliphs() { return notImpl('getCaliphs'); }
   async getCompanions() { return notImpl('getCompanions'); }
   async getSeerahChapters() { return notImpl('getSeerahChapters'); }
+  async getNarrative() { return notImpl('getNarrative'); }
+  async getVideos() { return notImpl('getVideos'); }
   async getSources() { return notImpl('getSources'); }
   async getHijraRoute() { return notImpl('getHijraRoute'); }
   async getAudioTrack(id) { return notImpl('getAudioTrack'); }

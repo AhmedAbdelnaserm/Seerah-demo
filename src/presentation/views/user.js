@@ -1,16 +1,21 @@
 import { t, setLang, getLang } from '../i18n/index.js';
 import { esc, gradeBadge, sourceLine, back } from '../components/util.js';
+import { icon } from '../components/icons.js';
 
-const KIND = { ghazwa: 'غزوة', saraya: 'سرية', caliph: 'خليفة', companion: 'صحابي', seerah: 'سيرة', stand: 'موقف' };
+const KIND = { ghazwa: 'غزوة', saraya: 'سرية', caliph: 'خليفة', companion: 'صحابي', seerah: 'سيرة', stand: 'موقف', chapter: 'فصل' };
 
 export async function homeView(di) {
-  const [prog, today, gz, comps] = await Promise.all([di.getProgress.execute(), di.getTodayMoment.execute(), di.getGhazawat.execute(), di.getCompanions.execute()]);
-  const tile = (href, label, sub) => `<a class="card tile" href="${href}"><b>${label}</b><span class="s">${sub}</span></a>`;
-  return { html: `${prog && prog.route ? `<a class="card hero" href="${esc(prog.route)}"><b>${t('continueReading')}</b><div>${esc(prog.title)}</div><div class="bar"><i style="width:${prog.positionSec ? 40 : 10}%"></i></div></a>` : ''}
-    <div class="grid">${tile('#/seerah', t('seerah'), 'المولد ← الهجرة')}${tile('#/ghazawat', t('ghazawat'), `${gz.length}`)}${tile('#/saraya', t('saraya'), '19')}${tile('#/caliphs', t('caliphs'), '4')}
-    ${tile('#/companions', t('companions'), `${comps.length}`)}${tile('#/ten', t('ten'), '10')}${tile('#/timeline', t('timeline'), '')}${tile('#/quiz', t('quiz'), '')}</div>
-    <a class="card today" href="#/companions/${today.companion.id}"><b>${t('todayMoment')}</b><div>${esc(today.companion.name)}: ${esc(today.stand.title)}</div>${gradeBadge(today.stand.grade)}</a>
-    <a class="card tile wide" href="#/story">🎧 ${t('story')}</a>` };
+  const [prog, today, gz, comps, nar] = await Promise.all([di.getProgress.execute(), di.getTodayMoment.execute(), di.getGhazawat.execute(), di.getCompanions.execute(), di.getNarrative.execute()]);
+  const tile = (href, ic, label, sub) => `<a class="card tile" href="${href}">${icon(ic, { size: 26 })}<b>${label}</b><span class="s">${sub}</span></a>`;
+  const cont = prog && prog.route && prog.kind === 'chapter' ? prog : null;
+  return { html: `<section class="hero"><span class="eyebrow">من المولد إلى الوفاة</span><h1>السيرة النبوية</h1>
+      <p>${nar.length} فصلًا بترتيب زمني، بصوت حامد، مع المصدر والدرجة لكل نص.</p>
+      <a class="btn primary" href="${cont ? esc(cont.route) : '#/seerah/n-01'}">${icon('play', { size: 18, fill: true })} ${cont ? `${t('continueReading')}: ${esc(cont.title)}` : 'ابدأ من البداية'}</a></section>
+    <div class="grid">${tile('#/seerah', 'book', t('seerah'), `${nar.length} فصلًا`)}${tile('#/ghazawat', 'sword', t('ghazawat'), `${gz.length} · والسرايا 19`)}
+    ${tile('#/companions', 'users', t('companions'), `${comps.length} موقفًا`)}${tile('#/ten', 'star', t('ten'), '10')}${tile('#/timeline', 'clock', t('timeline'), 'بالسنة الهجرية')}${tile('#/quiz', 'quiz', t('quiz'), 'اختبر نفسك')}</div>
+    <a class="card" href="#/companions/${today.companion.id}"><span class="eyebrow">${t('todayMoment')}</span><div><b>${esc(today.companion.name)}</b>: ${esc(today.stand.title)}</div><div class="row">${gradeBadge(today.stand.grade)}</div></a>
+    <a class="card tile wide" href="#/videos">${icon('play', { size: 26 })}<div><b>الفيديوهات</b><div class="s">مقاطع قصيرة بخرايط متحركة</div></div></a>
+    <a class="card tile wide" href="#/story">${icon('map', { size: 26 })}<div><b>${t('story')}</b><div class="s">${t('map')}</div></div></a>` };
 }
 
 export async function searchView(di, _a, ctx) {
@@ -22,7 +27,7 @@ export async function searchView(di, _a, ctx) {
 
 export async function bookmarksView(di) {
   const l = await di.listBookmarks.execute();
-  const route = (b) => ({ ghazwa: `#/ghazawat/${b.id}`, stand: `#/companions/${b.id.replace(/-1$/, '')}`, seerah: `#/seerah/${({ bi: 'birth', mi: 'mission', me: 'meccan' })[b.id.split('-')[0]] ?? 'hijra'}/${b.id}` }[b.kind] ?? '#/');
+  const route = (b) => ({ ghazwa: `#/ghazawat/${b.id}`, stand: `#/companions/${b.id.replace(/-1$/, '')}`, seerah: `#/seerah/${({ bi: 'birth', mi: 'mission', me: 'meccan' })[b.id.split('-')[0]] ?? 'hijra'}/${b.id}`, chapter: `#/seerah/${b.id}` }[b.kind] ?? '#/');
   return { html: `<h2>${t('bookmarks')}</h2>${l.length ? l.map((b) => `<a class="card item" href="${route(b)}"><span class="tag">${KIND[b.kind] ?? b.kind}</span> <b>${esc(b.title)}</b></a>`).join('') : `<p>${t('empty')}</p>`}` };
 }
 

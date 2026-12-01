@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hijra",
+  "name": "مسار الهجرة",
+  "points": [
+   {
+    "id": "mecca",
+    "name": "مكة المكرمة",
+    "lat": 21.4225,
+    "lon": 39.82333333,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   },
+   {
+    "id": "medina",
+    "name": "المدينة المنورة",
+    "lat": 24.47,
+    "lon": 39.61,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   }
+  ],
+  "source": {
+   "title": "إحداثيات: مكة والمدينة (en.wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Mecca"
+  }
+ },
+ {
+  "id": "badr",
+  "name": "طريق بدر",
+  "points": [
+   {
+    "id": "mecca",
+    "name": "مكة المكرمة",
+    "lat": 21.4225,
+    "lon": 39.82333333,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   },
+   {
+    "id": "badr",
+    "name": "بدر",
+    "lat": 23.78,
+    "lon": 38.79055556,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   }
+  ],
+  "source": {
+   "title": "إحداثيات: مكة وبدر (en.wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Badr,_Saudi_Arabia"
+  }
+ },
+ {
+  "id": "fath",
+  "name": "المسير إلى مكة",
+  "points": [
+   {
+    "id": "medina",
+    "name": "المدينة المنورة",
+    "lat": 24.47,
+    "lon": 39.61,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   },
+   {
+    "id": "mecca",
+    "name": "مكة المكرمة",
+    "lat": 21.4225,
+    "lon": 39.82333333,
+    "lx": 0,
+    "ly": -22,
+    "anchor": "middle"
+   }
+  ],
+  "source": {
+   "title": "إحداثيات: المدينة ومكة (en.wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Medina"
+  }
+ }
+]

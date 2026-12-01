@@ -1,3 +1,4 @@
+import { icon } from '../components/icons.js';
 import { t } from '../i18n/index.js';
 import { esc, gradeBadge, sourceLine, bmBtn, bindBookmarks, back, fmtTime } from '../components/util.js';
 import { playerHtml, mountPlayer } from '../components/AudioPlayer.js';
@@ -34,7 +35,7 @@ export async function caliphsView(di) {
   const l = await di.getCaliphs.execute(); const comps = await di.getCompanions.execute();
   return { html: `<h2>${t('caliphs')}</h2>${l.map((c) => { const has = comps.find((x) => x.id === c.id);
     return `<div class="card"><h3>${c.order}. ${esc(c.name)}</h3><div class="meta"><span>${t('caliphate')}: ${esc(c.caliphate)}</span><span>${t('life')}: ${esc(c.life)}</span></div>
-    ${has ? `<a class="btn" href="#/companions/${c.id}">${t('stand')} ›</a>` : ''} ${gradeBadge(c.grade)}</div>`; }).join('')}<p class="note">${sourceLine(l[0].source)}</p>` };
+    ${has ? `<a class="btn" href="#/companions/${c.id}">${t('stand')} ${icon('chevL', { size: 16 })}</a>` : ''} ${gradeBadge(c.grade)}</div>`; }).join('')}<p class="note">${sourceLine(l[0].source)}</p>` };
 }
 
 export async function companionsView(di, [id], { tenOnly = false } = {}) {
@@ -55,7 +56,7 @@ export async function companionsView(di, [id], { tenOnly = false } = {}) {
         onPause: (pos) => di.saveProgress.execute({ kind: 'stand', id: m.s.id, title: `${c.name}: ${m.s.title}`, positionSec: pos }) })); ctx.onLeave(() => players.forEach((p) => p.destroy())); } };
   }
   const l = await di.getCompanions.execute({ tenOnly });
-  return { html: `<h2>${tenOnly ? t('ten') : t('companions')} (${l.length})</h2>${l.map((c) => `<a class="card item" href="#/companions/${c.id}"><b>${esc(c.name)}</b>${c.tenPromised ? '<span class="tag">★ العشرة</span>' : ''}
+  return { html: `<h2>${tenOnly ? t('ten') : t('companions')} (${l.length})</h2>${l.map((c) => `<a class="card item" href="#/companions/${c.id}"><b>${esc(c.name)}</b>${c.tenPromised ? `<span class="tag">${icon('star', { size: 12, fill: true })} العشرة</span>` : ''}
     <div class="s">${esc(c.primaryStand.title)}</div><div>${gradeBadge(c.primaryStand.grade)}</div></a>`).join('')}<p class="s">${t('gradeNote')}</p>` };
 }
 

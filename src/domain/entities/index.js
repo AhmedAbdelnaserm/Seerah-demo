@@ -23,6 +23,10 @@ export class Companion {
   get primaryStand() { return this.stands[0] ?? null; }
 }
 export class SeerahChapter { constructor(p) { Object.assign(this, p); Object.freeze(this); } }
+export class NarrativeChapter {
+  constructor(p) { Object.assign(this, p); Object.freeze(this); }
+  get words() { return this.paras.join(' ').split(/\s+/).length; }
+}
 export class SeerahEvent { constructor(p) { Object.assign(this, p); Object.freeze(this); } }
 export class AudioTrack {
   /** words: [[startSec, durSec, text], ...] */

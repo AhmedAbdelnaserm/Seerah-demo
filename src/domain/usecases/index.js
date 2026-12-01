@@ -15,6 +15,8 @@ export class GetCompanions { constructor(c) { this.c = c; } async execute({ tenO
   const l = await this.c.getCompanions(); return tenOnly ? l.filter((x) => x.tenPromised) : l; } }
 export class GetCompanion { constructor(c) { this.c = c; } async execute(id) { return (await this.c.getCompanions()).find((x) => x.id === id) ?? null; } }
 export class GetSeerahChapters { constructor(c) { this.c = c; } execute() { return this.c.getSeerahChapters(); } }
+export class GetNarrative { constructor(c) { this.c = c; } execute() { return this.c.getNarrative(); } }
+export class GetVideos { constructor(c) { this.c = c; } execute() { return this.c.getVideos(); } }
 export class GetSources { constructor(c) { this.c = c; } execute() { return this.c.getSources(); } }
 export class GetHijraRoute { constructor(c) { this.c = c; } execute() { return this.c.getHijraRoute(); } }
 export class GetAudioTrack { constructor(c) { this.c = c; } execute(id) { return this.c.getAudioTrack(id); } }
@@ -36,7 +38,7 @@ export class SearchContent {
   constructor(c) { this.c = c; }
   async execute(query, limit = 40) {
     const q = normalizeArabic(query); if (q.length < 2) return [];
-    const [gz, sr, cal, comp, ch] = await Promise.all([this.c.getGhazawat(), this.c.getSaraya(), this.c.getCaliphs(), this.c.getCompanions(), this.c.getSeerahChapters()]);
+    const [gz, sr, cal, comp, ch, nar] = await Promise.all([this.c.getGhazawat(), this.c.getSaraya(), this.c.getCaliphs(), this.c.getCompanions(), this.c.getSeerahChapters(), this.c.getNarrative()]);
     const hits = []; const snip = (t) => { const n = normalizeArabic(t); const i = n.indexOf(q); return i < 0 ? '' : String(t).replace(/\s+/g, ' ').slice(Math.max(0, i - 20), i + 90); };
     const test = (...f) => f.some((x) => x && normalizeArabic(x).includes(q));
     for (const g of gz) if (test(g.name, g.place, g.outcome, g.background)) hits.push(new SearchHit({ kind: 'ghazwa', id: g.id, title: g.name, snippet: snip(g.outcome) || g.place, route: `#/ghazawat/${g.id}` }));
@@ -48,6 +50,7 @@ export class SearchContent {
         hits.push(new SearchHit({ kind: 'companion', id: p.id, title: p.name, snippet: snip(st.text) || st.title, route: `#/companions/${p.id}` }));
       }
     }
+    for (const n of nar) if (test(n.title, ...n.paras)) hits.push(new SearchHit({ kind: 'chapter', id: n.id, title: n.title, snippet: snip(n.paras.find((x) => test(x)) ?? ''), route: `#/seerah/${n.id}` }));
     for (const chp of ch) for (const e of chp.events) if (test(e.title, ...e.paras)) {
       const para = e.paras.find((x) => test(x)) ?? ''; hits.push(new SearchHit({ kind: 'seerah', id: e.id, title: e.title, snippet: snip(para), route: `#/seerah/${chp.id}/${e.id}` })); }
     return hits.slice(0, limit);

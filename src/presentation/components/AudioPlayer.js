@@ -1,11 +1,12 @@
 import { t } from '../i18n/index.js';
 import { esc, fmtTime } from './util.js';
+import { icon } from './icons.js';
 
 /** Renders text as clickable word spans and a player that highlights the current word. */
 export function playerHtml(track, id = 'ap') {
   const words = track.words.map((w, i) => `<span class="w" data-i="${i}">${esc(w[2])}</span>`).join(' ');
   return { text: `<div class="reader" id="${id}-text" dir="rtl">${words}</div>`,
-    bar: `<div class="player card" id="${id}-bar"><div class="pb"><button class="play" id="${id}-play" aria-label="${t('play')}">▶</button>
+    bar: `<div class="player card" id="${id}-bar"><div class="pb"><button class="play" id="${id}-play" aria-label="${t('play')}">${icon('play', { size: 22, fill: true })}</button>
       <input type="range" id="${id}-seek" min="0" max="1000" value="0" aria-label="seek"><span class="tm" id="${id}-tm">0:00</span>
       <select id="${id}-speed" aria-label="${t('speed')}"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></div></div>` };
 }
@@ -19,7 +20,7 @@ export function mountPlayer(root, track, { id = 'ap', startAt = 0, onTick = () =
     const d = au.duration || track.words.at(-1)[0] + 1; $('seek').value = Math.round((x / d) * 1000); $('tm').textContent = `${fmtTime(x)} / ${fmtTime(d)}`;
     if (!au.paused) raf = requestAnimationFrame(paint);
   };
-  const setPlayingUi = (p) => { $('play').textContent = p ? '⏸' : '▶'; $('play').setAttribute('aria-label', p ? t('pause') : t('play')); };
+  const setPlayingUi = (p) => { $('play').innerHTML = p ? icon('pause', { size: 22 }) : icon('play', { size: 22, fill: true }); $('play').setAttribute('aria-label', p ? t('pause') : t('play')); };
   $('play').onclick = () => (au.paused ? au.play() : au.pause());
   au.onplay = () => { setPlayingUi(true); raf = requestAnimationFrame(paint); };
   au.onpause = () => { setPlayingUi(false); cancelAnimationFrame(raf); paint(); onPause(au.currentTime); };

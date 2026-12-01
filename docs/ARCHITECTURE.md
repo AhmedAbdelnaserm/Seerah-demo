@@ -27,3 +27,10 @@ Flutter was not available in this environment, so the web build is the tested de
 domain/ -> `lib/domain` (entities, repository interfaces, use cases), data/ -> `lib/data` (same JSON files as assets, `just_audio` for playback, `shared_preferences` for bookmarks/progress),
 presentation/ -> `lib/presentation` (Riverpod or Bloc, `go_router`, RTL via `Directionality`, themes dark/light). Reuse data/*.json and assets/audio unchanged.
 Suggested order: 1) port entities + use cases and re-use the test cases, 2) JSON repositories, 3) screens (home, list/detail, reader with word highlight from the timing JSON), 4) audio, 5) offline + store release.
+
+
+## Videos (presentation of narrative)
+- `data/videos.json` is content: id, title, chapterId, era, duration, src, poster, source, grade, note. `ContentRepositoryImpl.getVideos()` maps it through the `Source`/`Grade` entities, same as every other content type; `GetVideos` is the use case, wired in `di.js`.
+- `src/presentation/views/videos.js` renders the list (`#/videos`) and a player page (`#/videos/<id>`) with the native `<video>` element, poster, source line, grade badge and a link to the full chapter. The service worker caches the mp4 on first play only.
+- Videos are generated, not hand-edited: `tools/video/scene.html` is a deterministic scene (`window.renderAt(t)` sets the whole frame from the time alone), `tools/video/render.mjs` screenshots it frame by frame with puppeteer and muxes the chapter's existing Hamed audio with ffmpeg. Narration and word timings come from the same `assets/audio/<chapter>.json` used by the reader, so highlight and speech stay in sync.
+- Nothing in a video depicts the Prophet or the companions: only a schematic map, calligraphy and typography.
