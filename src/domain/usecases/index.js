@@ -15,6 +15,8 @@ export class GetCompanions { constructor(c) { this.c = c; } async execute({ tenO
   const l = await this.c.getCompanions(); return tenOnly ? l.filter((x) => x.tenPromised) : l; } }
 export class GetCompanion { constructor(c) { this.c = c; } async execute(id) { return (await this.c.getCompanions()).find((x) => x.id === id) ?? null; } }
 export class GetSeerahChapters { constructor(c) { this.c = c; } execute() { return this.c.getSeerahChapters(); } }
+export class GetStories { constructor(c) { this.c = c; } execute() { return this.c.getStories(); } }
+export class GetStory { constructor(c) { this.c = c; } async execute(id) { return (await this.c.getStories()).find((s) => s.id === id) ?? null; } }
 export class GetNarrative { constructor(c) { this.c = c; } execute() { return this.c.getNarrative(); } }
 export class GetVideos { constructor(c) { this.c = c; } execute() { return this.c.getVideos(); } }
 export class GetSources { constructor(c) { this.c = c; } execute() { return this.c.getSources(); } }

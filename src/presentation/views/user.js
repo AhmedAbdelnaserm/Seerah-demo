@@ -2,7 +2,7 @@ import { t, setLang, getLang } from '../i18n/index.js';
 import { esc, gradeBadge, sourceLine, back } from '../components/util.js';
 import { icon } from '../components/icons.js';
 
-const KIND = { ghazwa: 'غزوة', saraya: 'سرية', caliph: 'خليفة', companion: 'صحابي', seerah: 'سيرة', stand: 'موقف', chapter: 'فصل' };
+const KIND = { ghazwa: 'غزوة', saraya: 'سرية', caliph: 'خليفة', companion: 'صحابي', seerah: 'سيرة', stand: 'موقف', chapter: 'فصل', tale: 'قصة' };
 
 export async function homeView(di) {
   const [prog, today, gz, comps, nar] = await Promise.all([di.getProgress.execute(), di.getTodayMoment.execute(), di.getGhazawat.execute(), di.getCompanions.execute(), di.getNarrative.execute()]);
@@ -27,7 +27,7 @@ export async function searchView(di, _a, ctx) {
 
 export async function bookmarksView(di) {
   const l = await di.listBookmarks.execute();
-  const route = (b) => ({ ghazwa: `#/ghazawat/${b.id}`, stand: `#/companions/${b.id.replace(/-1$/, '')}`, seerah: `#/seerah/${({ bi: 'birth', mi: 'mission', me: 'meccan' })[b.id.split('-')[0]] ?? 'hijra'}/${b.id}`, chapter: `#/seerah/${b.id}` }[b.kind] ?? '#/');
+  const route = (b) => ({ ghazwa: `#/ghazawat/${b.id}`, stand: `#/companions/${b.id.replace(/-1$/, '')}`, seerah: `#/seerah/${({ bi: 'birth', mi: 'mission', me: 'meccan' })[b.id.split('-')[0]] ?? 'hijra'}/${b.id}`, chapter: `#/seerah/${b.id}`, tale: `#/tale/${b.id.replace(/-\d+$/, '')}` }[b.kind] ?? '#/');
   return { html: `<h2>${t('bookmarks')}</h2>${l.length ? l.map((b) => `<a class="card item" href="${route(b)}"><span class="tag">${KIND[b.kind] ?? b.kind}</span> <b>${esc(b.title)}</b></a>`).join('') : `<p>${t('empty')}</p>`}` };
 }
 

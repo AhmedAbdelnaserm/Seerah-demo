@@ -27,6 +27,10 @@ export class NarrativeChapter {
   constructor(p) { Object.assign(this, p); Object.freeze(this); }
   get words() { return this.paras.join(' ').split(/\s+/).length; }
 }
+export class Story {
+  constructor(p) { Object.assign(this, p); Object.freeze(this); }
+  get words() { return this.sections.map((s) => s.text).join(' ').split(/\s+/).length; }
+}
 export class SeerahEvent { constructor(p) { Object.assign(this, p); Object.freeze(this); } }
 export class AudioTrack {
   /** words: [[startSec, durSec, text], ...] */

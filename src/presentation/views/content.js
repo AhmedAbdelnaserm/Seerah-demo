@@ -12,7 +12,7 @@ export async function ghazawatView(di, [id]) {
     return { html: `${back('#/ghazawat')}<article class="card"><h2>${esc(g.name)} <span class="tag">${esc(g.kind)}</span></h2>
       <div class="meta"><span>${t('date')}: ${esc(g.dateText)}</span><span>${t('place')}: ${esc(g.place)}</span>${g.muslims ? `<span>${t('muslims')}: ${esc(g.muslims)}</span>` : ''}${g.opponents ? `<span>${t('opponents')}: ${esc(g.opponents)}</span>` : ''}</div>
       ${g.background ? `<h3>${t('background')}</h3><p class="body">${esc(g.background)}</p>` : ''}<h3>${t('outcome')}</h3><p class="body pre">${esc(g.outcome)}</p>
-      <div class="row">${gradeBadge(g.grade)} ${bmBtn('ghazwa', g.id, g.name, on)}</div>${sourceLine(g.source)}</article>`, mount: (r) => bindBookmarks(r, di) };
+      <div class="row">${gradeBadge(g.grade)} ${bmBtn('ghazwa', g.id, g.name, on)}</div>${sourceLine(g.source)}</article><a class="btn" href="#/tale/${g.id}">القصة الكاملة ${icon('chevL', { size: 16 })}</a>`, mount: (r) => bindBookmarks(r, di) };
   }
   const list = await di.getGhazawat.execute(); const years = [...new Set(list.map((g) => g.yearHijri).filter((y) => y != null))].sort((a, b) => a - b);
   return { html: `<h2>${t('ghazawat')} (${list.length})</h2><div class="chips" id="yrs"><button class="chip on" data-y="">${t('all')}</button>${years.map((y) => `<button class="chip" data-y="${y}">${y} هـ</button>`).join('')}</div>
@@ -51,7 +51,7 @@ export async function companionsView(di, [id], { tenOnly = false } = {}) {
     }
     return { html: `${back(tenOnly ? '#/ten' : '#/companions')}<h2>${esc(c.name)} ${c.tenPromised ? '<span class="tag">العشرة المبشرون</span>' : ''}</h2>
       ${c.life ? `<div class="meta"><span>${t('life')}: ${esc(c.life)}</span><span>${t('burial')}: ${esc(c.burial)}</span></div><div>${gradeBadge(c.lifeGrade)} ${sourceLine(c.lifeSource)}</div>` : '<p class="s">لا توجد بيانات تاريخ حياة في مصادرنا الحالية لهذا الصحابي.</p>'}
-      ${body}<p class="s">${t('ttsNote')}</p>`,
+      ${body}<a class="btn" href="#/tale/c-${c.id}">القصة الكاملة ${icon('chevL', { size: 16 })}</a><p class="s">${t('ttsNote')}</p>`,
       mount: (r, ctx) => { bindBookmarks(r, di); const players = mounts.filter((m) => m.track).map((m) => mountPlayer(r, m.track, { id: `ap-${m.s.id}`,
         onPause: (pos) => di.saveProgress.execute({ kind: 'stand', id: m.s.id, title: `${c.name}: ${m.s.title}`, positionSec: pos }) })); ctx.onLeave(() => players.forEach((p) => p.destroy())); } };
   }

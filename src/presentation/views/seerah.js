@@ -16,6 +16,7 @@ export async function seerahView(di, [chId, evId], ctx) {
       ${last ? `<a class="card" href="#/seerah/${last.id}"><span class="eyebrow">${t('continueReading')}</span><div><b>${esc(last.title)}</b></div></a>` : ''}
       ${eras.map((e) => `<div class="era"><h2>${esc(nar.find((c) => c.era === e).eraTitle)}</h2></div><ol class="chlist">${nar.filter((c) => c.era === e).map((c) => `<li><a href="#/seerah/${c.id}" class="${prog?.kind === 'chapter' && prog.id === c.id ? 'done' : ''}"><span class="num">${c.order}</span><b>${esc(c.title)}</b><div class="s"><span>${icon('clock', { size: 14 })} ${readMin(c.words)} د</span>${c.evidence.length ? `<span class="badge sahih">${icon('check', { size: 12 })} ${c.evidence.length} من الصحيحين</span>` : ''}</div></a></li>`).join('')}</ol>`).join('')}
       <div class="era"><h2>مواد إضافية</h2></div>
+      <a class="card item" href="#/tales"><b>قصص الصحابة والغزوات كاملة</b><div class="s">من المصادر التراثية · غير مراجع</div></a>
       <a class="card item" href="#/seerah/hijra"><b>تفاصيل الهجرة (19 قسمًا)</b><div class="s">من ويكيبيديا · غير مراجع</div></a>
       <a class="card item" href="#/story"><b>قصة الهجرة المسموعة مع الخريطة</b><div class="s">${t('map')}</div></a>` };
   }

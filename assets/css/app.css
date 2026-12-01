@@ -74,3 +74,5 @@ a.card{transition:transform .15s,border-color .15s}a.card:hover{border-color:var
 .vidwrap{position:relative;margin:12px 0;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .vidwrap video{width:100%;display:block;aspect-ratio:16/9;background:#000}
 .card .note{margin:0 0 10px;line-height:1.95;color:var(--mut);font-size:.88rem}
+
+.tale .player{position:static;margin:8px 0 12px}
