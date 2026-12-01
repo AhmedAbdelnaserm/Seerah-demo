@@ -1,0 +1,6 @@
+[
+ {"id":"mecca","name":"مكة المكرمة","lat":21.4225,"lon":39.82333333,"source":{"title":"Mecca (en.wikipedia coordinates)","url":"https://en.wikipedia.org/wiki/Mecca"}},
+ {"id":"thawr","name":"جبل ثور (غار ثور)","lat":21.3775,"lon":39.85083333,"source":{"title":"Jabal Thawr (en.wikipedia coordinates)","url":"https://en.wikipedia.org/wiki/Cave_of_Thawr"}},
+ {"id":"quba","name":"قباء","lat":24.4394233,"lon":39.6174593,"source":{"title":"مسجد قباء (OpenStreetMap Nominatim)","url":"https://www.openstreetmap.org/?mlat=24.4394&mlon=39.6175#map=14/24.4394/39.6175"}},
+ {"id":"medina","name":"المدينة المنورة","lat":24.47,"lon":39.61,"source":{"title":"Medina (en.wikipedia coordinates)","url":"https://en.wikipedia.org/wiki/Medina"}}
+]

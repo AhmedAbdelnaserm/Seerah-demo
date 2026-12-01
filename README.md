@@ -1,0 +1,32 @@
+# السيرة والصحابة (Seerah & Companions) — web app (PWA)
+
+نسخة للمراجعة مع متخصص. تطبيق ويب بدون سيرفر: ملفات ثابتة + JSON، يعمل بلا إنترنت بعد أول تحميل (Service Worker)، قابل للتثبيت على الموبايل.
+
+## تشغيل محلي
+ES modules تحتاج سيرفر (لا تعمل بفتح الملف مباشرة):
+`python -m http.server 8000` ثم افتح http://localhost:8000
+
+## رفع على GitHub Pages (الريبو Seerah-demo)
+الطريقة 1 (من الكمبيوتر، المتصفح): فك الـzip. ادخل الريبو > Add file > Upload files. اسحب **محتويات** المجلد (index.html, sw.js, manifest.webmanifest, ومجلدات assets, data, icons, src, docs, tests, tools) بما فيها المجلدات. Commit changes. بعدها Settings > Pages (main, /root) شغالة بالفعل.
+الطريقة 2 (git):
+```
+git clone https://github.com/AhmedAbdelnaserm/Seerah-demo.git
+cd Seerah-demo
+# انسخ محتويات المجلد المفكوك هنا (فوق index.html القديم)
+git add index.html sw.js manifest.webmanifest README.md assets data icons src docs tests tools
+git status        # راجع قائمة الملفات قبل الـcommit
+git commit -m "Seerah app: clean architecture, content JSON, audio, PWA"
+git push
+```
+بعد النشر افتح https://ahmedabdelnaserm.github.io/Seerah-demo/ . لو شفت نسخة قديمة: حدّث الصفحة مرتين (الـService Worker يحدّث الكاش عند أول زيارة جديدة).
+
+## الاختبارات
+- وحدة (Node بلا مكتبات): `node --test tests/domain.test.mjs`
+- متصفح حقيقي: `npm i puppeteer-core` ثم `CHROME=/path/to/chrome node tests/e2e/e2e.mjs`
+- مطابقة النصوص مع المصدر: `python3 tools/verify_content.py` (تعيد تحميل كل حديث من رابط التحقق وتتأكد أن النص حرفي)
+
+## إعادة توليد المحتوى (للمطوّر)
+`tools/build_data.py` (JSON من المصادر) ثم `tools/build_audio.py` (Edge TTS، ar-SA-HamedNeural) ثم `tools/restore_punct.py` ثم `tools/gen_sw.py`. هذه السكربتات تعتمد على ملفات خام في /tmp (صفحات ويكيبيديا + نسخ hadith-api) وهي للمرجع.
+
+## ما هو مراجَع وما ليس كذلك
+انظر شاشة "المصادر" داخل التطبيق ووثيقة docs/ARCHITECTURE.md. باختصار: نصوص المواقف حرفية من صحيحي البخاري ومسلم (بنص مشكول من hadith-api) ومطابقتها مفحوصة آليا، أما باقي البيانات (غزوات، سرايا، خلفاء، تواريخ حياة، أحداث الهجرة) فمن ويكيبيديا العربية (ثانوي، غير مراجع). عناوين المواقف وتشكيل نص الهجرة من إعداد المطوّر. لا يوجد تصوير لأي شخص.

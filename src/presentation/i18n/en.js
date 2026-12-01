@@ -1,0 +1,15 @@
+export default {
+  appName: 'Seerah & Companions', demoBanner: 'Review build. No depiction of any person. Every item shows its source and grade; "unverified" items are not yet checked against a primary source. Content is Arabic only for now.',
+  home: 'Home', seerah: 'Seerah', ghazawat: 'Battles', saraya: 'Expeditions', caliphs: 'Caliphs', companions: 'Companions', ten: 'The Ten (Paradise)',
+  timeline: 'Timeline', search: 'Search', bookmarks: 'Saved', quiz: 'Quiz', sources: 'Sources', settings: 'Settings', more: 'More',
+  continueReading: 'Continue where you stopped', todayMoment: "Today's moment", story: 'Hijra story (audio)', map: 'Hijra map',
+  grade: 'Grade', source: 'Source', reference: 'Reference', verifyAt: 'Check the text', unverified: 'Unverified', sahih: 'Sahih',
+  bookmark: 'Save', bookmarked: 'Saved', play: 'Play', pause: 'Pause', speed: 'Speed', theme: 'Theme', dark: 'Dark', light: 'Light', auto: 'Auto',
+  language: 'Language', fontSize: 'Font size', noResults: 'No results', searchPlaceholder: 'Search...', empty: 'Nothing saved yet',
+  muslims: 'Muslims', opponents: 'Opponents', place: 'Place', date: 'Date', outcome: 'Outcome', background: 'Background', year: 'Year',
+  quizStart: 'Start quiz', quizScore: 'Your score', next: 'Next', again: 'Retry', correct: 'Correct', wrong: 'Wrong',
+  life: 'Life', burial: 'Burial', caliphate: 'Caliphate', stand: 'Stand', listen: 'Listen', backTo: 'Back', all: 'All',
+  gradeNote: 'Narration grade: classification by collection (the two Sahihs), not an independent ruling on each hadith. Have a scholar review.',
+  mapNote: 'Schematic straight lines between places, not the real route. Coordinates from Wikipedia and OpenStreetMap.',
+  osmOpen: 'Open real map (OpenStreetMap)', ttsNote: 'Voice: machine reader (Edge TTS, ar-SA-HamedNeural). Diacritics in the Hijra text are developer-added and need review.',
+};

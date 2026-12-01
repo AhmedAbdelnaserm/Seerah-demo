@@ -1,0 +1,70 @@
+[
+ {
+  "id": "abu-bakr",
+  "order": 1,
+  "name": "أبو بكر الصديق",
+  "caliphate": "11 هـ - 13 هـ",
+  "life": "50 ق هـ - 13 هـ",
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "الخلفاء الراشدون",
+   "url": "https://ar.wikipedia.org/wiki/الخلفاء_الراشدون"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "umar",
+  "order": 2,
+  "name": "عمر بن الخطاب",
+  "caliphate": "13 هـ - 23 هـ",
+  "life": "40 ق هـ - 23 هـ",
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "الخلفاء الراشدون",
+   "url": "https://ar.wikipedia.org/wiki/الخلفاء_الراشدون"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "uthman",
+  "order": 3,
+  "name": "عثمان بن عفان",
+  "caliphate": "23 هـ - 35 هـ",
+  "life": "47 ق هـ - 35 هـ",
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "الخلفاء الراشدون",
+   "url": "https://ar.wikipedia.org/wiki/الخلفاء_الراشدون"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "ali",
+  "order": 4,
+  "name": "علي بن أبي طالب",
+  "caliphate": "35 هـ - 40 هـ",
+  "life": "23 ق هـ - 40 هـ",
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "الخلفاء الراشدون",
+   "url": "https://ar.wikipedia.org/wiki/الخلفاء_الراشدون"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ }
+]

@@ -1,0 +1,15 @@
+export default {
+  appName: 'السيرة والصحابة', demoBanner: 'نسخة تجريبية للمراجعة. لا يوجد تصوير لأي شخص. كل عنصر يعرض مصدره ودرجته، والعناصر "غير مراجعة" لم تُطابَق بعد على مصدر أصلي.',
+  home: 'الرئيسية', seerah: 'السيرة', ghazawat: 'الغزوات', saraya: 'السرايا', caliphs: 'الخلفاء', companions: 'الصحابة', ten: 'العشرة المبشرون',
+  timeline: 'الخط الزمني', search: 'بحث', bookmarks: 'المحفوظات', quiz: 'اختبار', sources: 'المصادر', settings: 'الإعدادات', more: 'المزيد',
+  continueReading: 'أكمل من حيث توقفت', todayMoment: 'موقف اليوم', story: 'قصة الهجرة (عرض مسموع)', map: 'خريطة الهجرة',
+  grade: 'الدرجة', source: 'المصدر', reference: 'المرجع', verifyAt: 'تحقق من النص', unverified: 'غير مراجع', sahih: 'صحيح',
+  bookmark: 'حفظ', bookmarked: 'محفوظ', play: 'تشغيل', pause: 'إيقاف', speed: 'السرعة', theme: 'المظهر', dark: 'داكن', light: 'فاتح', auto: 'تلقائي',
+  language: 'اللغة', fontSize: 'حجم الخط', noResults: 'لا نتائج', searchPlaceholder: 'ابحث في السيرة والصحابة...', empty: 'لا توجد عناصر محفوظة بعد',
+  muslims: 'المسلمون', opponents: 'المشركون', place: 'المكان', date: 'التاريخ', outcome: 'النتيجة', background: 'الخلفية', year: 'السنة',
+  quizStart: 'ابدأ الاختبار', quizScore: 'نتيجتك', next: 'التالي', again: 'إعادة', correct: 'صحيح', wrong: 'خطأ',
+  life: 'العمر', burial: 'الدفن', caliphate: 'الخلافة', stand: 'الموقف', listen: 'استماع', backTo: 'رجوع', all: 'الكل',
+  gradeNote: 'درجة الرواية: تصنيف حسب الكتاب (الصحيحين) وليس حكماً مستقلاً على كل حديث. راجع متخصصاً.',
+  mapNote: 'رسم تخطيطي بخطوط مستقيمة بين المواضع، وليس المسار الفعلي. الإحداثيات من ويكيبيديا وOpenStreetMap.',
+  osmOpen: 'فتح الخريطة الحقيقية (OpenStreetMap)', ttsNote: 'الصوت: قارئ آلي (Edge TTS، ar-SA-HamedNeural). التشكيل في نص الهجرة من إعداد المطوّر ويحتاج مراجعة.',
+};

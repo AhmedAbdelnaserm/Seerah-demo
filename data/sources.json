@@ -1,0 +1,31 @@
+[
+ {
+  "id": "wikipedia-ar",
+  "name": "ويكيبيديا العربية",
+  "type": "secondary",
+  "license": "CC BY-SA 4.0",
+  "url": "https://ar.wikipedia.org",
+  "note": "مصدر ثانوي. يحتاج مراجعة على كتب السيرة والحديث قبل النشر."
+ },
+ {
+  "id": "bukhari",
+  "name": "صحيح البخاري",
+  "type": "primary",
+  "license": "نص تراثي. النسخة الإلكترونية من مشروع hadith-api (راجع ترخيص المشروع قبل النشر)",
+  "url": "https://github.com/fawazahmed0/hadith-api"
+ },
+ {
+  "id": "muslim",
+  "name": "صحيح مسلم",
+  "type": "primary",
+  "license": "نص تراثي. النسخة الإلكترونية من مشروع hadith-api (راجع ترخيص المشروع قبل النشر)",
+  "url": "https://github.com/fawazahmed0/hadith-api"
+ },
+ {
+  "id": "osm",
+  "name": "OpenStreetMap / Wikipedia (إحداثيات)",
+  "type": "data",
+  "license": "ODbL / CC BY-SA",
+  "url": "https://www.openstreetmap.org/copyright"
+ }
+]

@@ -1,0 +1,318 @@
+[
+ {
+  "id": "sr-01",
+  "order": 1,
+  "name": "سرية حمزة بن عبد المطلب",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  },
+  "yearText": "السنة الأولى للهجرة",
+  "leader": "حمزة بن عبد المطلب",
+  "alsoKnownAs": "سرية سيف البحر"
+ },
+ {
+  "id": "sr-02",
+  "order": 2,
+  "name": "سرية عبيدة بن الحارث",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  },
+  "yearText": "السنة الأولى للهجرة",
+  "leader": "عبيدة بن الحارث بن عبد المطلب",
+  "alsoKnownAs": "سرية رابغ"
+ },
+ {
+  "id": "sr-03",
+  "order": 3,
+  "name": "سرية سعد بن أبي وقاص",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  },
+  "yearText": "السنة الأولى للهجرة",
+  "leader": "سعد بن أبي وقاص",
+  "alsoKnownAs": "سرية الخرار"
+ },
+ {
+  "id": "sr-04",
+  "order": 4,
+  "name": "سرية نخلة",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  },
+  "yearText": "السنة الثانية للهجرة",
+  "leader": "عبد الله بن جحش الأسدي",
+  "alsoKnownAs": "سرية نخلة"
+ },
+ {
+  "id": "sr-05",
+  "order": 5,
+  "name": "القردة",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-06",
+  "order": 6,
+  "name": "سرية أبي سلمة بن عبد الأسد المخزومي",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-07",
+  "order": 7,
+  "name": "سرية عبد الله بن أنيس",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-08",
+  "order": 8,
+  "name": "سرية المنذر بن عمرو",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-09",
+  "order": 9,
+  "name": "سرية مرثد بن أبي مرثد",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-10",
+  "order": 10,
+  "name": "القرطاء",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-11",
+  "order": 11,
+  "name": "الغمر",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-12",
+  "order": 12,
+  "name": "ذي القصة",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-13",
+  "order": 13,
+  "name": "سرية أبي عبيدة بن الجراح",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-14",
+  "order": 14,
+  "name": "بني سليم",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-15",
+  "order": 15,
+  "name": "العيص",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-16",
+  "order": 16,
+  "name": "الطرف",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-17",
+  "order": 17,
+  "name": "حسمى",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-18",
+  "order": 18,
+  "name": "وادي القرى",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ },
+ {
+  "id": "sr-19",
+  "order": 19,
+  "name": "دومة الجندل",
+  "note": null,
+  "source": {
+   "sourceId": "wikipedia-ar",
+   "title": "قائمة سرايا الرسول محمد",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_سرايا_الرسول_محمد"
+  },
+  "grade": {
+   "level": "unverified",
+   "label": "غير مراجع على مصدر أصلي",
+   "basis": "منقول من مصدر ثانوي (ويكيبيديا)"
+  }
+ }
+]
